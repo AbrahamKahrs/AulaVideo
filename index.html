@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Atividade 2 - Video</title>
+</head>
+<body>
+
+    <video id="v1" controls width="400" height="300" poster="capa.png">
+        <source src="video.mp4" type="video/mp4">
+        <p>navegador nao suporta video / el navegador no soporta video</p>
+    </video>
+
+    </br>
+
+    <button onclick="videoWidth1()">videoWidth</button>
+    <button onclick="videoHeight1()">videoHeight</button>
+    <button onclick="canPlay1()">canPlayType mp4</button>
+
+    </br>
+
+    <button onclick="alterarSize()">alterar ancho e altura / largura e altura</button>
+
+</br>
+
+
+    <button onclick="atributos()">ver atributos do video</button>
+
+    </br>
+
+    <button onclick="alterarPoster()">alternar poster / cambiar poster</button>
+
+    </br>
+
+    <!-- los subtitulos quedaron desfasados, trate con ia y no pude,  quedo todo desfasado un asco no voy a escribir a mano la letra con tiempos xd -->
+    <video id="v2" controls width="400" height="300">
+        <source src="video.mp4" type="video/mp4">
+        <track src="legenda.vtt" kind="subtitles" srclang="pt" label="Portugues" default>
+        <p>navegador nao suporta video / el navegador no soporta video</p>
+    </video>
+
+    <script>
+        var v = document.getElementById("v1");
+
+        // 1
+        function videoWidth1(){
+            alert("videoWidth: " + v.videoWidth);
+        }
+        function videoHeight1(){
+            alert("videoHeight: " + v.videoHeight);
+        }
+        function canPlay1(){
+            alert("canPlayType mp4: " + v.canPlayType("video/mp4"));
+        }
+
+        // 2
+        function alterarSize(){
+            v.width = 200;
+            v.height = 150;
+            alert("width e height alterados / cambiados a 200x150");
+        }
+
+        // 3
+        function atributos(){
+            alert(
+                "currentSrc: " + v.currentSrc + "\n" +
+                "controls / controles: " + v.controls + "\n" +
+                "autoplay: " + v.autoplay + "\n" +
+                "loop: " + v.loop + "\n" +
+                "poster: " + v.poster + "\n" +
+                "id: " + v.id + "\n" +
+                "width / ancho: " + v.width + "\n" +
+                "height / altura: " + v.height
+            );
+        }
+
+        // 4
+        var posterAtual = 1;
+        function alterarPoster(){
+            if(posterAtual == 1){
+                v.poster = "capa2.png";
+                posterAtual = 2;
+            } else {
+                v.poster = "capa.png";
+                posterAtual = 1;
+            }
+            alert("poster alterado para / cambiado a: " + v.poster);
+        }
+
+        // 5
+        v.onpause = function(){
+            alert("video pausado / pausado");
+        }
+        v.onended = function(){
+            alert("video finalizado / terminado");
+        }
+
+    </script>
+
+</body>
+</html>
